@@ -46,6 +46,7 @@ public class RentalService {
                 .map(r -> RentalResponse.from(r,
                         summaries.get(r.getBookId()), now))
                 .toList();
+        System.out.println("build test");
     }
     
     //대여
