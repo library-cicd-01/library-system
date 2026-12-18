@@ -15,4 +15,12 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: ${SHOW_SQL:false}
+
+    logging:
+  file:
+    name: ${LOG_FILE:logs/library-backend.log}
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 14
