@@ -1,31 +1,31 @@
 version: 0.2
+
 phases:
   install:
     runtime-versions:
       java: corretto17
       nodejs: 22
+  pre_build:
+    commands:
+      - chmod +x $CODEBUILD_SRC_DIR/library-backend/gradlew
+      - cd $CODEBUILD_SRC_DIR/library-manager && npm ci
   build:
     commands:
-      - cd library-backend
-      - chmod +x gradlew
-      - ./gradlew clean build --no-daemon
-      - cd ../library-manager
-      - npm ci
-      - npm run build
-      - cd ..
+      - cd $CODEBUILD_SRC_DIR/library-backend && ./gradlew test bootJar --no-daemon
+      - cd $CODEBUILD_SRC_DIR/library-manager && npm run build
   post_build:
     commands:
-      - mkdir -p deploy/backend deploy/frontend
-      - cp library-backend/build/libs/*-SNAPSHOT.jar deploy/backend/app.jar
-      - cp -r library-manager/dist/* deploy/frontend/
-      - cp appspec.yml deploy/
-      - cp -r scripts deploy/
-      - chmod +x deploy/scripts/*.sh
+      - mkdir -p $CODEBUILD_SRC_DIR/deploy/backend $CODEBUILD_SRC_DIR/deploy/frontend
+      - cp $CODEBUILD_SRC_DIR/library-backend/build/libs/*.jar $CODEBUILD_SRC_DIR/deploy/backend/app.jar
+      - cp -r $CODEBUILD_SRC_DIR/library-manager/dist/. $CODEBUILD_SRC_DIR/deploy/frontend/
+
 artifacts:
   base-directory: deploy
   files:
     - '**/*'
+
 cache:
   paths:
     - '/root/.gradle/caches/**/*'
+    - '/root/.gradle/wrapper/**/*'
     - '/root/.npm/**/*'
