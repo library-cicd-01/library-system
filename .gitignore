@@ -1,1 +1,22 @@
-/.idea/gradle.xml
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 빌드 결과물
+library-backend/build/
+library-backend/.gradle/
+library-manager/node_modules/
+library-manager/dist/
+
+# 환경 변수·비밀값
+.env
+.env.*
+!.env.example
+*.pem
