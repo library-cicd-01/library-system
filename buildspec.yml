@@ -18,6 +18,9 @@ phases:
       - mkdir -p $CODEBUILD_SRC_DIR/deploy/backend $CODEBUILD_SRC_DIR/deploy/frontend
       - cp $CODEBUILD_SRC_DIR/library-backend/build/libs/*.jar $CODEBUILD_SRC_DIR/deploy/backend/app.jar
       - cp -r $CODEBUILD_SRC_DIR/library-manager/dist/. $CODEBUILD_SRC_DIR/deploy/frontend/
+      - cp $CODEBUILD_SRC_DIR/appspec.yml $CODEBUILD_SRC_DIR/deploy/
+      - cp -r $CODEBUILD_SRC_DIR/scripts $CODEBUILD_SRC_DIR/deploy/
+      - chmod +x $CODEBUILD_SRC_DIR/deploy/scripts/*.sh
 
 artifacts:
   base-directory: deploy
