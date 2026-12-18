@@ -18,6 +18,9 @@ phases:
       - mkdir -p deploy/backend deploy/frontend
       - cp library-backend/build/libs/*-SNAPSHOT.jar deploy/backend/app.jar
       - cp -r library-manager/dist/* deploy/frontend/
+      - cp appspec.yml deploy/
+      - cp -r scripts deploy/
+      - chmod +x deploy/scripts/*.sh
 artifacts:
   base-directory: deploy
   files:
