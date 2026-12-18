@@ -63,7 +63,7 @@ public class SecurityConfig {
                 // 규칙표
                 .authorizeHttpRequests(auth -> auth
                         // 누구나 (비로그인 포함)
-                        .requestMatchers("/h2-console/**", "/error").permitAll()
+                        .requestMatchers("/h2-console/**", "/error", "/health").permitAll()
                         .requestMatchers("/auth/signup", "/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/books", "/books/**").permitAll()
 

@@ -1,0 +1,34 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+      nodejs: 22
+  pre_build:
+    commands:
+      - chmod +x $CODEBUILD_SRC_DIR/library-backend/gradlew
+      - cd $CODEBUILD_SRC_DIR/library-manager && npm ci
+  build:
+    commands:
+      - cd $CODEBUILD_SRC_DIR/library-backend && ./gradlew test bootJar --no-daemon
+      - cd $CODEBUILD_SRC_DIR/library-manager && npm run build
+  post_build:
+    commands:
+      - mkdir -p $CODEBUILD_SRC_DIR/deploy/backend $CODEBUILD_SRC_DIR/deploy/frontend
+      - cp $CODEBUILD_SRC_DIR/library-backend/build/libs/*.jar $CODEBUILD_SRC_DIR/deploy/backend/app.jar
+      - cp -r $CODEBUILD_SRC_DIR/library-manager/dist/. $CODEBUILD_SRC_DIR/deploy/frontend/
+      - cp $CODEBUILD_SRC_DIR/appspec.yml $CODEBUILD_SRC_DIR/deploy/
+      - cp -r $CODEBUILD_SRC_DIR/scripts $CODEBUILD_SRC_DIR/deploy/
+      - chmod +x $CODEBUILD_SRC_DIR/deploy/scripts/*.sh
+
+artifacts:
+  base-directory: deploy
+  files:
+    - '**/*'
+
+cache:
+  paths:
+    - '/root/.gradle/caches/**/*'
+    - '/root/.gradle/wrapper/**/*'
+    - '/root/.npm/**/*'
