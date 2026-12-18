@@ -17,7 +17,7 @@ spring:
       ddl-auto: update
     show-sql: ${SHOW_SQL:false}
 
-    logging:
+logging:
   file:
     name: ${LOG_FILE:logs/library-backend.log}
   logback:
