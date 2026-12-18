@@ -1,0 +1,28 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+      nodejs: 22
+  build:
+    commands:
+      - cd library-backend
+      - chmod +x gradlew
+      - ./gradlew clean build --no-daemon
+      - cd ../library-manager
+      - npm ci
+      - npm run build
+      - cd ..
+  post_build:
+    commands:
+      - mkdir -p deploy/backend deploy/frontend
+      - cp library-backend/build/libs/*-SNAPSHOT.jar deploy/backend/app.jar
+      - cp -r library-manager/dist/* deploy/frontend/
+artifacts:
+  base-directory: deploy
+  files:
+    - '**/*'
+cache:
+  paths:
+    - '/root/.gradle/caches/**/*'
+    - '/root/.npm/**/*'
