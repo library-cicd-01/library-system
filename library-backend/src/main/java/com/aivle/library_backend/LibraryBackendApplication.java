@@ -65,7 +65,6 @@ public class LibraryBackendApplication {
 								.build());
 					}
 					bookRepository.saveAll(books);
-					// test
 				}
 			}
 		};
