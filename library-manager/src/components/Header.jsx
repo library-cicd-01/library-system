@@ -40,7 +40,7 @@ export default function Header({ user, authLoading, onLogout }) {
     <header className="site-header">
       {/* 1. 홈 버튼 (목록 페이지로 이동) */}
       <Link to="/" className="brand" onClick={handleHomeClick}>
-        <span>도서관리 시스템</span>
+        <span>도서관리 시스템v2</span>
         <svg
           className="brand-icon"
           width="20"
