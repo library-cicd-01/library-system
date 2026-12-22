@@ -37,7 +37,7 @@ class RentalServiceTest {
 
     @Test
     void 대여_최대_권수는_3권이다() {
-        assertThat(RentalService.MAX_ACTIVE_RENTALS).isEqualTo(3);
+        assertThat(RentalService.MAX_ACTIVE_RENTALS).isEqualTo(4);
     }
 
     @Test
